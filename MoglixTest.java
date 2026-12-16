@@ -1,0 +1,37 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class MoglixTest {
+    
+
+
+    public static int validParentheses(String s) {
+        int maxLength = 0;
+        Deque<Integer> stack = new ArrayDeque<>();
+        stack.push(-1);
+
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                stack.push(i);
+            } else {
+                stack.pop();
+                if (stack.isEmpty()) {
+                    stack.push(i);
+                } else {
+                    maxLength = Math.max(maxLength, i - stack.peek());
+                }
+            }
+        }
+
+        return maxLength;
+    }
+    
+    // Use main() to run test cases
+    public static void main(String[] args) {
+        System.out.println(validParentheses("(()"));    // 2
+        System.out.println(validParentheses(")()())")); // 4
+        System.out.println(validParentheses(""));       // 0
+    }
+
+}
+
