@@ -2,8 +2,6 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class MoglixTest {
-    
-
 
     public static int validParentheses(String s) {
         int maxLength = 0;
